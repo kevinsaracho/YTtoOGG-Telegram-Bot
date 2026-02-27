@@ -1,0 +1,9 @@
+services:
+  - type: worker
+    name: youtube-audio-bot
+    runtime: python
+    buildCommand: "apt-get install -y ffmpeg && pip install -r requirements.txt"
+    startCommand: "python youtube_audio_bot.py"
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
